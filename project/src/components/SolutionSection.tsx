@@ -1,7 +1,16 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import AOS from "aos";
+import "aos/dist/aos.css";
 import { AlertCircle, Clipboard, Apple, Activity, Shield, Zap, Sparkles } from 'lucide-react';
 
 export const SolutionSection: React.FC = () => {
+  useEffect(() => {
+    AOS.init({
+      duration: 500,
+      once: true,
+    });
+  }, []);
+
   const solutions = [
     {
       icon: <AlertCircle className="w-8 h-8 text-error-400" />,
@@ -57,7 +66,8 @@ export const SolutionSection: React.FC = () => {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-20">
+        {/* Heading */}
+        <div className="text-center mb-20" data-aos="fade-down">
           <div className="flex items-center justify-center mb-6">
             <Sparkles className="w-8 h-8 text-primary-400 mr-3" />
             <h2 className="text-5xl sm:text-6xl font-bold bg-gradient-to-r from-white via-primary-200 to-secondary-200 bg-clip-text text-transparent">
@@ -71,11 +81,14 @@ export const SolutionSection: React.FC = () => {
           </p>
         </div>
 
+        {/* Solution Cards */}
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-8">
             {solutions.map((solution, index) => (
               <div 
                 key={index}
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
                 className="group relative bg-neutral-800/80 backdrop-blur-md rounded-3xl p-8 shadow-large hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:border-primary-200/20 overflow-hidden hover-lift border border-neutral-700/50"
               >
                 {/* Gradient Background on Hover */}
@@ -103,7 +116,6 @@ export const SolutionSection: React.FC = () => {
                       <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-primary-100 transition-colors duration-300">
                         {solution.title}
                       </h3>
-                      
                       <p className="text-neutral-300 leading-relaxed group-hover:text-neutral-200 transition-colors duration-300">
                         {solution.description}
                       </p>
@@ -120,7 +132,7 @@ export const SolutionSection: React.FC = () => {
         </div>
 
         {/* Call to Action */}
-        <div className="text-center mt-16">
+        <div className="text-center mt-16" data-aos="zoom-in">
           <button className="group relative px-12 py-4 bg-theme-primary text-white font-bold rounded-full text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-large overflow-hidden hover-lift">
             <span className="relative z-10 flex items-center justify-center space-x-2">
               <span>Start Your Transformation</span>
